@@ -1,3 +1,6 @@
+// ignore_for_file: sort_child_properties_last
+
+import 'package:flutter_sau_welcome_app/views/login_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomeUI extends StatelessWidget {
@@ -52,9 +55,15 @@ class HomeUI extends StatelessWidget {
             SizedBox(
               height: MediaQuery.of(context).size.height * 0.04,
             ),
-            // ปุ่ม ElevatedButton ที่มีพื้นหลังสีดำ มีข้อความว่า Login
             ElevatedButton(
-              onPressed: () {},
+              onPressed: () {
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const LoginUi(),
+                  ),
+                );
+              },
               child: Text(
                 'Login',
                 style: TextStyle(
@@ -62,20 +71,19 @@ class HomeUI extends StatelessWidget {
                 ),
               ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.black,
+                backgroundColor: const Color(0xFF10675F),
                 fixedSize: Size(
                   MediaQuery.of(context).size.width * 0.80,
                   55.0,
                 ),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8.0),
+                  borderRadius: BorderRadius.circular(12),
                 ),
               ),
             ),
             SizedBox(
               height: MediaQuery.of(context).size.height * 0.022,
             ),
-            // ปุ่ม OutlineButton ไม่มีพืนหลัง มีข้อความว่า Register
             OutlinedButton(
               onPressed: () {},
               child: Text(
@@ -90,7 +98,7 @@ class HomeUI extends StatelessWidget {
                   55.0,
                 ),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(12),
                 ),
               ),
             ),

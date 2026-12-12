@@ -48,21 +48,23 @@ class _PasswordchangeUiState extends State<PasswordchangeUi> {
                   const SizedBox(height: 40),
                   ElevatedButton(
                     onPressed: () {
-                      Navigator.push(
+                      // ล้างหน้ากู้รหัสผ่านเพื่อให้กดย้อนกลับจาก Login ไปยังขั้นตอนเดิมไม่ได้
+                      Navigator.pushAndRemoveUntil(
                         context,
                         MaterialPageRoute(
                           builder: (context) => const LoginUi(),
                         ),
+                        (route) => false,
                       );
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF1E232C),
+                      backgroundColor: const Color(0xFF10675F),
                       fixedSize: Size(
                         MediaQuery.of(context).size.width * 0.85,
                         56.0,
                       ),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(12),
                       ),
                     ),
                     child: const Text(
